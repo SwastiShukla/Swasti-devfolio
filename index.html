@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Swasti Shukla — Designer & DSA Maestro</title>
+  <meta name="description" content="Portfolio of Swasti Shukla — UI/UX Designer, DSA Maestro, and visual storyteller." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'sw-pink': '#f472b6',
+            'sw-fuchsia': '#c084fc',
+            'sw-soft': '#fff5f8',
+            'sw-lilac': '#f3e8ff'
+          },
+          fontFamily: { inter: ['Inter','ui-sans-serif','system-ui'] }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#fdeef6">
+</head>
+<body class="font-inter bg-gradient-to-b from-pink-50 to-white text-slate-900 leading-relaxed">
+  <!-- decorative soft blobs -->
+  <div class="pointer-events-none fixed inset-0 -z-10">
+    <svg class="w-full h-full" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g1" x1="0" x2="1">
+          <stop offset="0%" stop-color="#fff0f6" />
+          <stop offset="100%" stop-color="#f8f0ff" />
+        </linearGradient>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#g1)" />
+      <g opacity="0.6">
+        <ellipse cx="15%" cy="20%" rx="300" ry="160" fill="#fbe7f3" />
+        <ellipse cx="85%" cy="80%" rx="360" ry="200" fill="#f2e8ff" />
+      </g>
+    </svg>
+  </div>
+  <header class="sticky top-0 z-50 bg-white/60 backdrop-blur-sm border-b border-pink-50">
+    <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-3">
+        <img src="assets/CM_LOGO_2.0.png" alt="Swasti logo" class="w-10 h-10 rounded-full object-cover" />
+        <div class="hidden md:block">
+          <span class="text-sm block">Swasti Shukla</span>
+          <span class="text-xs text-pink-500">Designer • DSA Maestro</span>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6">
+        <a href="#about" class="nav-link hover:text-pink-600">About</a>
+        <a href="#skills" class="nav-link hover:text-pink-600">Skills</a>
+        <a href="#projects" class="nav-link hover:text-pink-600">Projects</a>
+        <a href="#contact" class="nav-link hover:text-pink-600">Contact</a>
+        <div class="relative">
+          <button id="sectionsBtn" aria-expanded="false" class="px-3 py-2 rounded-md bg-white/50 border border-pink-50 text-sm">Sections ▾</button>
+          <div id="sectionsMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow p-3">
+            <label class="flex items-center justify-between gap-3 py-1">
+              <span class="text-sm">Services</span>
+              <input type="checkbox" data-section="services" class="section-toggle" />
+            </label>
+            <label class="flex items-center justify-between gap-3 py-1">
+              <span class="text-sm">Experience</span>
+              <input type="checkbox" data-section="internships" class="section-toggle" />
+            </label>
+            <label class="flex items-center justify-between gap-3 py-1">
+              <span class="text-sm">Certifications</span>
+              <input type="checkbox" data-section="certifications" class="section-toggle" />
+            </label>
+          </div>
+        </div>
+  <a href="assets/Swasti_Shukla_Resume---1.pdf" download="Swasti_Shukla_Resume.pdf" aria-label="Download resume" class="px-4 py-2 bg-gradient-to-r from-pink-400 to-fuchsia-400 text-white rounded-lg shadow-lg hover:scale-105 transform transition">Resume</a>
+      </div>
+
+  <button id="menuBtn" class="md:hidden p-2 rounded-md bg-pink-50">
+        <svg id="menuOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="menuClose" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </nav>
+
+    <div id="mobileNav" class="md:hidden px-6 pb-4 hidden">
+      <a href="#about" class="block py-2">About</a>
+      <a href="#skills" class="block py-2">Skills</a>
+      <a href="#projects" class="block py-2">Projects</a>
+      <a href="#contact" class="block py-2">Contact</a>
+      <div class="mt-2 border-t pt-2">
+        <div class="text-sm text-slate-600 pb-2">Toggle sections</div>
+        <label class="flex items-center justify-between py-2">
+          <span>Services</span>
+          <input type="checkbox" data-section="services" class="section-toggle" />
+        </label>
+        <label class="flex items-center justify-between py-2">
+          <span>Experience</span>
+          <input type="checkbox" data-section="internships" class="section-toggle" />
+        </label>
+        <label class="flex items-center justify-between py-2">
+          <span>Certifications</span>
+          <input type="checkbox" data-section="certifications" class="section-toggle" />
+        </label>
+      </div>
+      <a href="assets/Swasti_Shukla_Resume---1.pdf" download="Swasti_Shukla_Resume.pdf" class="block py-2">Resume</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6">
+    <section id="hero" class="min-h-[72vh] flex items-center">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div data-aos="fade-right" data-aos-duration="900">
+          <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">Hi, I'm Swasti Shukla</h1>
+          <p class="mt-4 text-slate-700 max-w-xl">A creative and detail-oriented designer focused on user interface and visual storytelling. I craft modern, engaging, and user-friendly designs that enhance digital experiences. I'm also a DSA maestro and certified in UI/UX design.</p>
+
+          <div class="mt-6 flex gap-4">
+            <a href="#projects" class="px-5 py-3 bg-gradient-to-r from-pink-400 to-fuchsia-400 rounded-lg text-white shadow-lg hover:scale-105 transform transition">View Projects</a>
+            <a href="#contact" class="px-5 py-3 border border-pink-100 rounded-lg hover:bg-pink-50 text-pink-600">Get in touch</a>
+          </div>
+
+          <div class="mt-8 flex gap-3 text-pink-500">
+            <a aria-label="Twitter" href="#" class="p-2 rounded-full bg-white/70 border border-pink-100 hover:bg-white hover:text-pink-700 transition" title="Twitter">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+            </a>
+            <a aria-label="LinkedIn" href="https://www.linkedin.com/in/swasti-shukla-01164228a/" target="_blank" rel="noopener noreferrer" class="p-2 rounded-full bg-white/70 border border-pink-100 hover:bg-white hover:text-pink-700 transition" title="LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7 0h3.8v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.77 2.65 4.77 6.1V24h-4v-7.9c0-1.88-.03-4.3-2.62-4.3-2.62 0-3.02 2.05-3.02 4.17V24h-4V8z"/></svg>
+            </a>
+            <a aria-label="GitHub" href="#" class="p-2 rounded-full bg-white/70 border border-pink-100 hover:bg-white hover:text-pink-700 transition" title="GitHub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.704-2.782.604-3.369-1.341-3.369-1.341-.454-1.155-1.11-1.464-1.11-1.464-.908-.62.069-.607.069-.607 1.004.071 1.532 1.032 1.532 1.032.892 1.529 2.341 1.088 2.91.833.092-.646.35-1.088.636-1.338-2.22-.252-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.646 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.748-1.025 2.748-1.025.545 1.376.202 2.393.099 2.646.64.699 1.028 1.592 1.028 2.683 0 3.842-2.338 4.687-4.566 4.936.359.309.678.919.678 1.852 0 1.336-.012 2.414-.012 2.742 0 .267.18.577.688.479A10.004 10.004 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center" data-aos="fade-left" data-aos-duration="900">
+            <div class="tilt-wrap w-72 h-72 rounded-2xl bg-gradient-to-tr from-pink-300 to-indigo-200 p-1 shadow-lg transform hover:rotate-1 transition">
+              <div class="w-full h-full bg-white rounded-2xl flex items-center justify-center text-center p-6">
+                <img src="assets/swasti.jpg" alt="Swasti Shukla" class="w-56 h-56 rounded-xl object-cover shadow-sm" />
+              </div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New: Services, Internships, Certifications -->
+    <section id="services" class="mt-12" data-aos="fade-up">
+      <h2 class="text-2xl font-bold">Services</h2>
+      <p class="text-slate-500 mt-2 max-w-2xl">Design and engineering services Swasti offers — from end-to-end product design to DSA consulting.</p>
+
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 bg-white rounded-lg shadow">
+          <h4 class="font-semibold">UI/UX Design</h4>
+          <p class="text-slate-600 mt-2">User research, wireframing, high-fidelity UI and interaction design with accessibility in mind.</p>
+        </div>
+        <div class="p-6 bg-white rounded-lg shadow">
+          <h4 class="font-semibold">Prototyping & Design Systems</h4>
+          <p class="text-slate-600 mt-2">Interactive prototypes, component libraries, and design tokens for fast iteration.</p>
+        </div>
+        <div class="p-6 bg-white rounded-lg shadow">
+          <h4 class="font-semibold">DSA & Technical Interviews</h4>
+          <p class="text-slate-600 mt-2">Algorithm coaching, interview prep, and practical coding patterns for engineers.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="internships" class="mt-12" data-aos="fade-up">
+      <h2 class="text-2xl font-bold">Experience</h2>
+      <p class="text-slate-500 mt-2 max-w-2xl">Roles and internships as shared from LinkedIn.</p>
+
+      <div class="mt-6 space-y-4">
+        <!-- DRDO Internship -->
+        <div class="p-4 bg-white rounded-lg shadow">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-semibold">Intern — DRDO, Ministry of Defence, Govt. of India</h3>
+              <p class="text-slate-500 text-sm mt-1">Jun 2025 — Aug 2025 • 3 mos</p>
+            </div>
+            <div class="text-sm text-slate-500">Delhi, India</div>
+          </div>
+          <p class="text-slate-600 mt-3">DSA, Logic Programming and +3 skills</p>
+        </div>
+
+        <!-- Google Cloud GenAI Virtual Internship -->
+        <div class="p-4 bg-white rounded-lg shadow">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-semibold">Summer Intern: Google Cloud GenAI Virtual Internship — TheSmartBridge</h3>
+              <p class="text-slate-500 text-sm mt-1">Jun 2025 — Jul 2025 • 2 mos</p>
+            </div>
+            <div class="text-sm text-slate-500">Remote</div>
+          </div>
+          <p class="text-slate-600 mt-3">Machine Learning, Generative AI and +2 skills</p>
+        </div>
+
+        <!-- Interact Vice President -->
+        <div class="p-4 bg-white rounded-lg shadow">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-semibold">Vice President — Interact: Rotary Sponsored Club</h3>
+              <p class="text-slate-500 text-sm mt-1">May 2022 — May 2023 • 1 yr 1 mo</p>
+            </div>
+            <div class="text-sm text-slate-500">Ghaziabad • On-site</div>
+          </div>
+          <p class="text-slate-600 mt-3">Leadership, Team Leadership and +3 skills</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="mt-12" data-aos="fade-up">
+      <h2 class="text-2xl font-bold">Education</h2>
+      <div class="mt-4 p-4 bg-white rounded-lg shadow">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-semibold">Bennett University</h3>
+            <p class="text-slate-600 mt-1">Bachelor of Technology — BTech, Computer Science and Engineering</p>
+            <p class="text-slate-500 text-sm mt-1">Aug 2023 — Aug 2027</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications" class="mt-12" data-aos="fade-up">
+      <h2 class="text-2xl font-bold">Certifications</h2>
+      <ul class="mt-4 list-disc pl-6 space-y-2 text-slate-700">
+        <li>YES+ Certificate, Art of Living</li>
+        <li>NCC B & C Certificate</li>
+        <li>Foundations of Project Management — Google</li>
+        <li>Google AI Essentials</li>
+        <li>Google UX Design — Google</li>
+        <li>Software Engineering — NPTEL</li>
+        <li>ATX Certificate — NASA</li>
+        <li>Google IT Support — Google</li>
+        <li>AWS Cloud Practitioner Foundations — AWS</li>
+      </ul>
+    </section>
+
+    <section id="about" class="mt-16" data-aos="fade-up">
+      <div class="grid md:grid-cols-3 gap-8 items-start">
+        <div class="md:col-span-2">
+          <h2 class="text-2xl font-bold">About</h2>
+          <p class="mt-4 text-slate-700">Swasti Shukla is a creative and detail-oriented designer with a strong focus on user interface and visual storytelling. With a keen eye for aesthetics and usability, she specializes in crafting modern, engaging, and user-friendly designs that enhance digital experiences. Swasti combines creativity with functionality, ensuring that her work is both visually appealing and impactful.</p>
+
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 bg-white shadow rounded-lg">
+              <h3 class="font-semibold">Expertise</h3>
+              <p class="text-slate-600 mt-2">UI/UX Design, Visual Design, Prototyping, Figma, Design Systems</p>
+            </div>
+            <div class="p-4 bg-white shadow rounded-lg">
+              <h3 class="font-semibold">Recognition</h3>
+              <p class="text-slate-600 mt-2">Certified in UI/UX Design • DSA Maestro</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="p-6 bg-gradient-to-br from-pink-50 to-white rounded-xl shadow-inner" data-aos="fade-left">
+          <h3 class="text-lg font-semibold">Quick Facts</h3>
+          <ul class="mt-3 text-slate-600 space-y-2">
+            <li>Location: India</li>
+            <li>Availability: Open to freelance & full-time</li>
+            <li>Tools: Figma, Adobe XD, Sketch, VS Code</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="skills" class="mt-16" data-aos="fade-up">
+      <h2 class="text-2xl font-bold">Skills</h2>
+      <p class="text-slate-400 mt-2">A balanced mix of design and technical problem solving.</p>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-4 bg-white shadow rounded-lg">
+          <h4 class="font-semibold">UI/UX Design</h4>
+          <div class="mt-3 h-2 bg-pink-50 rounded overflow-hidden">
+            <div class="h-2 bg-gradient-to-r from-pink-400 to-fuchsia-400" style="width:92%"></div>
+          </div>
+        </div>
+        <div class="p-4 bg-white shadow rounded-lg">
+          <h4 class="font-semibold">Interaction Design</h4>
+          <div class="mt-3 h-2 bg-pink-50 rounded overflow-hidden">
+            <div class="h-2 bg-gradient-to-r from-indigo-300 to-purple-300" style="width:88%"></div>
+          </div>
+        </div>
+        <div class="p-4 bg-white shadow rounded-lg">
+          <h4 class="font-semibold">Design Systems</h4>
+          <div class="mt-3 h-2 bg-pink-50 rounded overflow-hidden">
+            <div class="h-2 bg-gradient-to-r from-amber-300 to-pink-300" style="width:82%"></div>
+          </div>
+        </div>
+        <div class="p-4 bg-white shadow rounded-lg">
+          <h4 class="font-semibold">Data Structures & Algorithms</h4>
+          <div class="mt-3 h-2 bg-pink-50 rounded overflow-hidden">
+            <div class="h-2 bg-gradient-to-r from-green-300 to-teal-300" style="width:98%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-4 bg-white shadow rounded-lg">
+          <h4 class="font-semibold">Prototyping</h4>
+          <p class="text-slate-600 mt-2">Figma, Framer, Principle</p>
+        </div>
+        <div class="p-4 bg-white shadow rounded-lg">
+          <h4 class="font-semibold">Front-end</h4>
+          <p class="text-slate-600 mt-2">HTML, CSS, JavaScript, Tailwind CSS</p>
+        </div>
+        <div class="p-4 bg-white shadow rounded-lg">
+          <h4 class="font-semibold">Soft Skills</h4>
+          <p class="text-slate-600 mt-2">Communication, Visual Storytelling, Collaboration</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="mt-20" data-aos="fade-up">
+      <h2 class="text-3xl font-extrabold">Projects</h2>
+      <p class="text-slate-500 mt-3 max-w-2xl">Select projects showcasing UI/UX, prototyping, and frontend polish. Click any project to view details or source.</p>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Weather Application -->
+        <article class="p-6 rounded-2xl bg-white hover:scale-102 transform transition shadow-soft" data-aos="zoom-in" data-aos-delay="50">
+          <div class="flex gap-4 items-start">
+            <div class="w-36 h-24 rounded-md object-cover shadow-sm">
+              <img src="assets/swasti.jpg" alt="Swasti Shukla" class="w-full h-full rounded-md object-cover" />
+            </div>
+            <div>
+              <h3 class="font-semibold text-lg">Weather Application</h3>
+              <p class="text-slate-500 mt-2">Developed a Python app to fetch and display real-time weather data with a user-friendly interface and clear data visualizations.</p>
+              <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                 <span class="tag-pill">Python</span>
+                 <span class="tag-pill">API</span>
+                 <span class="tag-pill">UI</span>
+               </div>
+              <div class="mt-4">
+                <a href="https://civicsync.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-2 text-sm rounded-md border border-pink-100 text-pink-600 hover:bg-pink-50">View Project</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8-bit ALU Unit -->
+        <article class="p-6 rounded-2xl bg-white hover:scale-102 transform transition shadow-soft" data-aos="zoom-in" data-aos-delay="100">
+          <div class="flex gap-4 items-start">
+            <div class="w-36 h-24 rounded-md object-cover shadow-sm">
+              <img src="assets/swasti.jpg" alt="Swasti Shukla" class="w-full h-full rounded-md object-cover" />
+            </div>
+            <div>
+              <h3 class="font-semibold text-lg">8-bit ALU Unit</h3>
+              <p class="text-slate-500 mt-2">Designed and implemented an 8‑bit ALU in Verilog; validated via simulation and testing to ensure correctness.</p>
+              <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                 <span class="tag-pill">Digital Logic</span>
+                 <span class="tag-pill">Verilog</span>
+                 <span class="tag-pill">Simulation</span>
+               </div>
+              <div class="mt-4">
+                <a href="https://civicsync.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-2 text-sm rounded-md border border-pink-100 text-pink-600 hover:bg-pink-50">View Project</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Room8 -->
+        <article class="p-6 rounded-2xl bg-white hover:scale-102 transform transition shadow-soft" data-aos="zoom-in" data-aos-delay="150">
+          <div class="flex gap-4 items-start">
+            <div class="w-36 h-24 rounded-md object-cover shadow-sm">
+              <img src="assets/swasti.jpg" alt="Swasti Shukla" class="w-full h-full rounded-md object-cover" />
+            </div>
+            <div>
+              <h3 class="font-semibold text-lg">Room8</h3>
+              <p class="text-slate-500 mt-2">Interactive UI for a room‑finding app; user research informed a clean, user‑centered interface.</p>
+              <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                 <span class="tag-pill">Figma</span>
+                 <span class="tag-pill">UX</span>
+                 <span class="tag-pill">Prototyping</span>
+               </div>
+              <div class="mt-4">
+                <a href="https://civicsync.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-2 text-sm rounded-md border border-pink-100 text-pink-600 hover:bg-pink-50">View Project</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Spendify -->
+        <article class="p-6 rounded-2xl bg-white hover:scale-102 transform transition shadow-soft" data-aos="zoom-in" data-aos-delay="200">
+          <div class="flex gap-4 items-start">
+            <div class="w-36 h-24 rounded-md object-cover shadow-sm">
+              <img src="assets/swasti.jpg" alt="Swasti Shukla" class="w-full h-full rounded-md object-cover" />
+            </div>
+            <div>
+              <h3 class="font-semibold text-lg">Spendify</h3>
+              <p class="text-slate-500 mt-2">Predicts future expenses from spending habits, categorizes transactions, surfaces trends, and provides actionable insights.</p>
+              <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                 <span class="tag-pill">Analytics</span>
+                 <span class="tag-pill">Prediction</span>
+                 <span class="tag-pill">UX</span>
+               </div>
+              <div class="mt-4">
+                <a href="https://civicsync.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-2 text-sm rounded-md border border-pink-100 text-pink-600 hover:bg-pink-50">View Project</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CivicSync -->
+        <article class="p-6 rounded-2xl bg-white hover:scale-102 transform transition shadow-soft" data-aos="zoom-in" data-aos-delay="250">
+          <div class="flex gap-4 items-start">
+            <div class="w-36 h-24 rounded-md object-cover shadow-sm">
+              <img src="assets/swasti.jpg" alt="Swasti Shukla" class="w-full h-full rounded-md object-cover" />
+            </div>
+            <div>
+              <h3 class="font-semibold text-lg">CivicSync</h3>
+              <p class="text-slate-500 mt-2">Citizen‑centric reporting platform for transparent grievance redressal with geo‑tagged evidence and an admin dashboard.</p>
+              <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                 <span class="tag-pill">Civic</span>
+                 <span class="tag-pill">Dashboard</span>
+                 <span class="tag-pill">Maps</span>
+               </div>
+              <div class="mt-4">
+                <a href="https://civicsync.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-2 text-sm rounded-md border border-pink-100 text-pink-600 hover:bg-pink-50">View Project</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-8 text-center">
+        <a href="#" class="inline-block px-6 py-2 bg-white border border-pink-100 rounded-md text-pink-600 shadow-soft">See more on GitHub</a>
+      </div>
+    </section>
+
+    <section id="contact" class="mt-16 mb-24" data-aos="fade-up">
+      <h2 class="text-2xl font-bold">Contact</h2>
+      <p class="text-slate-400 mt-2">Let's work together — whether it's design, prototyping, or solving complex DSA problems.</p>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+          <div class="mt-6 flex flex-col md:flex-row gap-6 items-start">
+            <div class="p-6 bg-white rounded-lg shadow w-full md:w-1/2">
+              <h3 class="font-semibold">Contact</h3>
+              <p class="text-slate-600 mt-2"><span class="font-medium">Phone:</span> <a href="tel:+919910708054" class="text-pink-600 hover:underline">+91 9910708054</a></p>
+              <p class="text-slate-600 mt-1"><span class="font-medium">Email:</span> <a href="mailto:swastishukla09@gmail.com" class="text-pink-600 hover:underline">swastishukla09@gmail.com</a></p>
+              <a href="mailto:swastishukla09@gmail.com" class="mt-4 inline-block px-4 py-2 bg-pink-400 text-white rounded">Email Swasti</a>
+            </div>
+
+            <div class="p-6 bg-white rounded-lg shadow w-full md:w-1/2">
+              <h3 class="font-semibold">LinkedIn</h3>
+              <p class="text-slate-600 mt-2">Connect with Swasti on LinkedIn for projects and collaborations.</p>
+              <a href="https://www.linkedin.com/in/swasti-shukla-01164228a/" target="_blank" rel="noopener noreferrer" class="mt-4 inline-block px-4 py-2 border border-pink-100 text-pink-600 rounded">Open LinkedIn</a>
+            </div>
+          </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- subtle wave separator -->
+  <div aria-hidden="true" class="mt-24">
+    <svg viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full h-16">
+      <path d="M0,64 C240,96 480,0 720,32 C960,64 1200,128 1440,96 L1440,160 L0,160 Z" fill="#fdeef6" />
+    </svg>
+  </div>
+  <footer class="relative bg-white/70 backdrop-blur-md border-t border-pink-100">
+    <div class="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-3">
+          <img src="assets/CM_LOGO_2.0.png" alt="Swasti logo" class="w-10 h-10 rounded-full object-cover" />
+          <div>
+            <p class="font-semibold">Swasti Shukla</p>
+            <p class="text-sm text-pink-500">Designer • DSA Maestro</p>
+          </div>
+        </div>
+        <p class="mt-4 text-slate-600 text-sm">Designing delightful, practical user experiences with a love for detail and storytelling.</p>
+      </div>
+      <div>
+        <p class="font-semibold mb-3">Quick Links</p>
+        <ul class="space-y-2 text-slate-600">
+          <li><a class="hover:text-pink-600" href="#about">About</a></li>
+          <li><a class="hover:text-pink-600" href="#skills">Skills</a></li>
+          <li><a class="hover:text-pink-600" href="#projects">Projects</a></li>
+          <li><a class="hover:text-pink-600" href="assets/Swasti_Shukla_Resume---1.pdf" download="Swasti_Shukla_Resume.pdf">Resume</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-semibold mb-3">Connect</p>
+        <ul class="space-y-2 text-slate-600">
+          <li>
+            <a class="hover:text-pink-600 inline-flex items-center gap-2" href="mailto:swastishukla09@gmail.com" aria-label="Email Swasti">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M2 6a2 2 0 012-2h16a2 2 0 012 2v.35l-10 5.714L2 6.35V6zm0 2.88V18a2 2 0 002 2h16a2 2 0 002-2V8.88l-9.445 5.4a2 2 0 01-2.11 0L2 8.88z"/></svg>
+              swastishukla09@gmail.com
+            </a>
+          </li>
+          <li>
+            <a class="hover:text-pink-600 inline-flex items-center gap-2" href="tel:+919910708054" aria-label="Call Swasti">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M3 5a2 2 0 012-2h2a1 1 0 011 1v3a1 1 0 01-.293.707l-1.414 1.414a14.97 14.97 0 006.586 6.586L15.293 14A1 1 0 0116 13h3a1 1 0 011 1v2a2 2 0 01-2 2h-1C9.82 18 6 14.18 6 9V8a2 2 0 00-2-2z"/></svg>
+              +91 9910708054
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="sm:col-span-2 lg:col-span-1">
+        <p class="font-semibold mb-3">Newsletter</p>
+        <p class="text-sm text-slate-600">Occasional updates on projects and articles.</p>
+        <form class="mt-3 flex gap-2">
+          <input type="email" class="w-full rounded-md border border-pink-100 bg-white/70 px-3 py-2" placeholder="your@email.com" aria-label="Email" />
+          <button type="submit" class="px-4 py-2 rounded-md bg-gradient-to-r from-pink-400 to-fuchsia-400 text-white">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="border-t border-pink-100/70">
+      <div class="max-w-6xl mx-auto px-6 py-4 text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p>© <span id="year"></span> Swasti Shukla. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="#about" class="hover:text-pink-600">About</a>
+          <a href="#projects" class="hover:text-pink-600">Projects</a>
+          <a href="#contact" class="hover:text-pink-600">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
